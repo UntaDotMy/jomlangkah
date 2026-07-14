@@ -31,13 +31,13 @@ export default async function OrgListPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold">Organizations</h1>
-          <p className="mt-2 text-zinc-600">
-            Organizations you can manage.
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+            Organizations
+          </h1>
+          <p className="mt-2 text-muted">Organizations you can manage.</p>
         </div>
         <Button asChild>
           <Link href="/organizations/new">Register organization</Link>

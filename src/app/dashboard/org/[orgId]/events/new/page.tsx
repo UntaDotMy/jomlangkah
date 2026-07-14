@@ -31,12 +31,12 @@ export default async function NewEventPage({
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-6 px-4 py-10">
       <div>
-        <h1 className="text-3xl font-bold">Create event</h1>
-        <p className="mt-2 text-zinc-600">
-          New event for {organization.name}
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+          Create New Race
+        </h1>
+        <p className="mt-2 text-muted">New event for {organization.name}</p>
       </div>
       <Card>
         <CardHeader>

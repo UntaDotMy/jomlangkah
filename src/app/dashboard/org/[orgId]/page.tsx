@@ -51,21 +51,25 @@ export default async function OrgDashboardPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">{organization.name}</h1>
-          <p className="mt-2 max-w-2xl text-zinc-600">
+          <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+            {organization.name}
+          </h1>
+          <p className="mt-2 max-w-2xl text-muted">
             {organization.description || "Organization dashboard"}
           </p>
         </div>
         <Button asChild>
-          <Link href={`/dashboard/org/${orgId}/events/new`}>Create event</Link>
+          <Link href={`/dashboard/org/${orgId}/events/new`}>
+            Create New Race
+          </Link>
         </Button>
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Events</h2>
+        <h2 className="text-xl font-bold text-on-surface">Active Races</h2>
         {organization.events.length === 0 ? (
           <Card>
             <CardHeader>

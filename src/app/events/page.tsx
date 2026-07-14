@@ -45,10 +45,12 @@ export default async function EventsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
       <div>
-        <h1 className="text-3xl font-bold">Events</h1>
-        <p className="mt-2 text-zinc-600">
+        <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+          Find Races
+        </h1>
+        <p className="mt-2 text-muted">
           Browse published running events and join when you are ready.
         </p>
       </div>
@@ -63,7 +65,7 @@ export default async function EventsPage() {
           </CardHeader>
         </Card>
       ) : (
-        <div className="grid gap-4">
+        <div className="grid gap-6 md:grid-cols-2">
           {events.map((event) => (
             <Card key={event.id}>
               <CardHeader className="flex flex-row items-start justify-between gap-4">
@@ -73,11 +75,17 @@ export default async function EventsPage() {
                     {event.organization.name} · {event.location}
                   </CardDescription>
                 </div>
-                <Badge>{event.distance}</Badge>
+                <Badge variant="secondary">{event.distance}</Badge>
               </CardHeader>
               <CardContent className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-sm text-zinc-600">
-                  <p>{event.startsAt.toLocaleString()}</p>
+                <div className="text-sm text-muted">
+                  <p>
+                    {event.startsAt.toLocaleDateString(undefined, {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </p>
                   <p>
                     {event._count.registrations}/{event.capacity} joined
                   </p>

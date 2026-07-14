@@ -50,15 +50,17 @@ export default async function ManageEventPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="mb-2 flex gap-2">
             <Badge>{event.status}</Badge>
             <Badge variant="secondary">{event.distance}</Badge>
           </div>
-          <h1 className="text-3xl font-bold">{event.title}</h1>
-          <p className="mt-2 text-zinc-600">
+          <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+            {event.title}
+          </h1>
+          <p className="mt-2 text-muted">
             {event.registrations.length}/{event.capacity} participants
           </p>
         </div>

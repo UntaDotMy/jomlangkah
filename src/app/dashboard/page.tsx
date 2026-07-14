@@ -41,13 +41,14 @@ export default async function DashboardPage() {
   ]);
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="mt-2 text-zinc-600">
-            Welcome{user.name ? `, ${user.name}` : ""}. Manage your runs and
-            organizations.
+          <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+            Welcome back{user.name ? `, ${user.name}` : ""}.
+          </h1>
+          <p className="mt-2 text-muted">
+            Here is your race and organization overview.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -61,7 +62,7 @@ export default async function DashboardPage() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Your organizations</h2>
+        <h2 className="text-xl font-bold text-on-surface">Your organizations</h2>
         {memberships.length === 0 ? (
           <Card>
             <CardHeader>
@@ -100,7 +101,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Your registrations</h2>
+        <h2 className="text-xl font-bold text-on-surface">Your registrations</h2>
         {registrations.length === 0 ? (
           <Card>
             <CardHeader>

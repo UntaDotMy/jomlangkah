@@ -12,10 +12,12 @@ export default async function NewOrganizationPage() {
   await ensureLocalUser();
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto max-w-xl space-y-6 px-4 py-10">
       <div>
-        <h1 className="text-3xl font-bold">Register organization</h1>
-        <p className="mt-2 text-zinc-600">
+        <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+          Register organization
+        </h1>
+        <p className="mt-2 text-muted">
           Create your organizer profile so you can publish running events.
         </p>
       </div>

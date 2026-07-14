@@ -77,7 +77,7 @@ export default async function EventDetailPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="mb-2 flex flex-wrap gap-2">
@@ -94,8 +94,10 @@ export default async function EventDetailPage({
             </Badge>
             <Badge variant="secondary">{event.distance}</Badge>
           </div>
-          <h1 className="text-3xl font-bold">{event.title}</h1>
-          <p className="mt-2 text-zinc-600">
+          <h1 className="text-3xl font-bold tracking-tight text-on-surface">
+            {event.title}
+          </h1>
+          <p className="mt-2 text-muted">
             Hosted by {event.organization.name}
           </p>
         </div>
@@ -112,17 +114,17 @@ export default async function EventDetailPage({
               {event.startsAt.toLocaleString()} · {event.location}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 text-zinc-700">
-            <p className="whitespace-pre-wrap">
+          <CardContent className="space-y-4 text-on-surface">
+            <p className="whitespace-pre-wrap text-muted">
               {event.description || "No description provided."}
             </p>
             <div className="grid gap-2 text-sm sm:grid-cols-2">
               <p>
-                <span className="font-medium text-zinc-900">Distance:</span>{" "}
+                <span className="font-medium text-on-surface">Distance:</span>{" "}
                 {event.distance}
               </p>
               <p>
-                <span className="font-medium text-zinc-900">Capacity:</span>{" "}
+                <span className="font-medium text-on-surface">Capacity:</span>{" "}
                 {filled}/{event.capacity}
               </p>
             </div>

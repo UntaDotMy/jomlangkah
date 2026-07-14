@@ -110,7 +110,7 @@ export function EventForm({ organizationId, mode, event }: EventFormProps) {
           id="status"
           name="status"
           defaultValue={event?.status ?? EventStatus.DRAFT}
-          className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm"
+          className="flex h-10 w-full rounded-lg border border-outline-variant/50 bg-surface-lowest px-3 py-2 text-sm text-on-surface"
         >
           <option value={EventStatus.DRAFT}>Draft</option>
           <option value={EventStatus.PUBLISHED}>Published</option>
@@ -118,7 +118,7 @@ export function EventForm({ organizationId, mode, event }: EventFormProps) {
         </select>
       </div>
       {state.message ? (
-        <p className={state.ok ? "text-sm text-emerald-700" : "text-sm text-red-600"}>
+        <p className={state.ok ? "text-sm text-success" : "text-sm text-error"}>
           {state.message}
         </p>
       ) : null}

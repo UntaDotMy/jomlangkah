@@ -30,7 +30,7 @@ export function OrganizationForm() {
         />
       </div>
       {state.message ? (
-        <p className={state.ok ? "text-sm text-emerald-700" : "text-sm text-red-600"}>
+        <p className={state.ok ? "text-sm text-success" : "text-sm text-error"}>
           {state.message}
         </p>
       ) : null}

@@ -24,10 +24,10 @@ export function JoinEventForm({
         {pending ? "Joining..." : "Join event"}
       </Button>
       {disabled && disabledReason ? (
-        <p className="text-sm text-zinc-500">{disabledReason}</p>
+        <p className="text-sm text-muted">{disabledReason}</p>
       ) : null}
       {state.message ? (
-        <p className={state.ok ? "text-sm text-emerald-700" : "text-sm text-red-600"}>
+        <p className={state.ok ? "text-sm text-success" : "text-sm text-error"}>
           {state.message}
         </p>
       ) : null}
