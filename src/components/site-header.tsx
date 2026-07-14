@@ -11,8 +11,7 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { href: "/events", label: "Find Races" },
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/dashboard/org", label: "Organizations" },
-  { href: "/admin", label: "Admin" },
+  { href: "/dashboard/org", label: "For Organizers" },
 ];
 
 export function SiteHeader() {
