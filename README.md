@@ -82,9 +82,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project layout
 
 ```
-src/app/                 # routes (public, dashboard, admin)
+src/app/                 # routes (public, dashboard, admin, sign-in/up)
+src/proxy.ts             # Next.js 16 proxy (Clerk session) — not middleware.ts
 src/components/          # UI + forms
-src/lib/                 # prisma, auth helpers, server actions
+src/lib/                 # prisma (Neon adapter), auth helpers, server actions
 prisma/schema.prisma     # data model
+prisma.config.ts         # Prisma 7 datasource URL for migrations
 docs/                    # stories + plan
 ```

@@ -1,8 +1,6 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 
-// Clerk still needs middleware for session plumbing.
-// Auth checks live on protected pages/layouts via auth.protect()
-// (createRouteMatcher path-gating is deprecated).
+// Next.js 16 proxy.ts + Clerk session plumbing; protect resources with auth.protect() near data.
 export default clerkMiddleware();
 
 export const config = {
