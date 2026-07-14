@@ -2,7 +2,7 @@
 
 Running event management platform for organizers and runners.
 
-**Stack:** Next.js (TypeScript) · Tailwind · shadcn-style UI · Neon Postgres · Prisma · Clerk · Vercel
+**Stack:** Next.js (TypeScript) · Tailwind · shadcn-style UI · Neon Postgres · Prisma 7 (+ Neon adapter) · Clerk · Vercel
 
 ## Features (MVP)
 

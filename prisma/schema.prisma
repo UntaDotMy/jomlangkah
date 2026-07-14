@@ -1,4 +1,5 @@
 // jomlangkah domain models — User, Organization, Event, Registration
+// Prisma 7: connection URL lives in prisma.config.ts / PrismaClient adapter
 
 generator client {
   provider = "prisma-client-js"
@@ -6,7 +7,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum PlatformRole {
@@ -39,9 +39,9 @@ model User {
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
-  memberships    OrganizationMember[]
-  registrations  Registration[]
-  createdEvents  Event[]              @relation("EventCreatedBy")
+  memberships   OrganizationMember[]
+  registrations Registration[]
+  createdEvents Event[]              @relation("EventCreatedBy")
 }
 
 model Organization {
