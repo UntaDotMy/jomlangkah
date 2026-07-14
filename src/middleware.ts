@@ -1,16 +1,9 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-const isProtectedRoute = createRouteMatcher([
-  "/dashboard(.*)",
-  "/admin(.*)",
-  "/organizations/new(.*)",
-]);
-
-export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
-    await auth.protect();
-  }
-});
+// Clerk still needs middleware for session plumbing.
+// Auth checks live on protected pages/layouts via auth.protect()
+// (createRouteMatcher path-gating is deprecated).
+export default clerkMiddleware();
 
 export const config = {
   matcher: [

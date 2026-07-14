@@ -5,6 +5,7 @@ import {
   OrgMemberRole,
   RegistrationStatus,
 } from "@prisma/client";
+import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -47,6 +48,7 @@ export async function createOrganization(
   formData: FormData,
 ): Promise<ActionState> {
   try {
+    await auth.protect();
     const user = await requireLocalUser();
     const parsed = orgSchema.safeParse(formDataToObject(formData));
     if (!parsed.success) {
@@ -93,6 +95,7 @@ export async function createEvent(
   formData: FormData,
 ): Promise<ActionState> {
   try {
+    await auth.protect();
     const parsed = eventSchema.safeParse(formDataToObject(formData));
     if (!parsed.success) {
       return { ok: false, message: "Please check event fields." };
@@ -158,6 +161,7 @@ export async function updateEvent(
   formData: FormData,
 ): Promise<ActionState> {
   try {
+    await auth.protect();
     const eventId = String(formData.get("eventId") || "");
     if (!eventId) {
       return { ok: false, message: "Missing event id." };
@@ -216,6 +220,7 @@ export async function joinEvent(
   formData: FormData,
 ): Promise<ActionState> {
   try {
+    await auth.protect();
     const user = await requireLocalUser();
     const eventId = String(formData.get("eventId") || "");
     if (!eventId) {
